@@ -4,9 +4,8 @@
 - `npm run compile` - Compile TypeScript using webpack
 - `npm run watch` - Watch for changes and recompile
 - `npm run package` - Build for production
-- `npm run lint` - Run ESLint on TypeScript files
-- `npm run test` - Run all tests
-- `npm run test -- -g "test name"` - Run specific test by pattern
+- `npm run lint` - Run ESLint on TypeScript files (config: `eslint.config.mjs`)
+- No automated tests yet (test dependencies were removed as unused)
 
 ## Code Style Guidelines
 - **Formatting**: Use 2-space indentation
