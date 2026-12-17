@@ -4,7 +4,8 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['dist/**', 'node_modules/**'],
+    // webpack.config.js は CommonJS 形式で書かれているため対象外にする
+    ignores: ['dist/**', 'node_modules/**', 'webpack.config.js'],
   },
   eslint.configs.recommended,
   tseslint.configs.recommended,

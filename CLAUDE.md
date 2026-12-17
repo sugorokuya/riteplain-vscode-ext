@@ -5,7 +5,8 @@
 - `npm run watch` - Watch for changes and recompile
 - `npm run package` - Build for production
 - `npm run lint` - Run ESLint on TypeScript files (config: `eslint.config.mjs`)
-- No automated tests yet (test dependencies were removed as unused)
+
+Note: There are no automated tests yet (test dependencies were removed as unused).
 
 ## Code Style Guidelines
 - **Formatting**: Use 2-space indentation
