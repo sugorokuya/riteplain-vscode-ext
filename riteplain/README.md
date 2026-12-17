@@ -86,10 +86,13 @@ video::VIDEO_ID[Caption]
 - `Cmd+Shift+8` / `Ctrl+Shift+8`: Insert Unordered List
 - `Cmd+Shift+.` / `Ctrl+Shift+.`: Insert Ordered List
 - `Tab`: Increase List Level
+- `Shift+Tab`: Decrease List Level (removes the list marker at the top level)
+- `Enter` (on a list line): Continue the list with the same marker on the next line (on an empty list item, removes the marker instead)
 - `Cmd+Shift+L` / `Ctrl+Shift+L`: Insert Link
 - `Cmd+Shift+I` / `Ctrl+Shift+I`: Insert Image
 - `Cmd+Shift+V` / `Ctrl+Shift+V`: Insert YouTube Video
 - `Cmd+Shift+\` / `Ctrl+Shift+\`: Insert Supplement
+- `Cmd+Shift+-` / `Ctrl+Shift+-`: Insert Horizontal Rule
 
 ## Requirements
 

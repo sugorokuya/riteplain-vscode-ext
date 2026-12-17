@@ -14,9 +14,9 @@ RitePlain拡張機能は、すごろくやのソーシャルメディア統合�
 
 ## インストール方法
 
-1. `cd vscode-extension/riteplain`で拡張機能のディレクトリに移動
+1. `cd riteplain`で拡張機能のディレクトリに移動
 2. `npm install`で依存関係をインストール
-3. `npm run package`でVSIX拡張機能パッケージを生成
+3. `vsce package`でVSIX拡張機能パッケージを生成(`vsce`は`npm install -g @vscode/vsce`でインストール。ビルドは自動で行なわれる)
 4. VSIXファイルをVS Codeにインストール
 
 詳細なパッケージングとインストールの手順については、`riteplain/PACKAGING.md`を参照してください。
