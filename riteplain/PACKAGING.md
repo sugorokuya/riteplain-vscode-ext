@@ -56,11 +56,22 @@ vsce package
 
 ## リリース
 
-拡張機能をVS Code Marketplaceに公開するには：
+拡張機能はVS Code Marketplaceで、パブリッシャー`sugorokuya`から公開しています。公開には、パブリッシャーのメンバー(OwnerまたはContributor)のMicrosoftアカウントが必要です。
 
-1. [VS Code Marketplace](https://marketplace.visualstudio.com/vscode)にパブリッシャーとして登録します(パブリッシャーIDは`sugorokuya`)。
-2. Personal Access Token(PAT)を取得します。
-3. 次のコマンドでPATを登録し、拡張機能を公開します。
+公開の前に`package.json`の`version`を上げ、`README.md`のRelease Notesに変更点を追記しておきます。
+
+### 方法1: 管理ページからVSIXをアップロードする(PAT不要)
+
+1. 上の「パッケージング」の手順で`.vsix`ファイルを作ります。
+2. [Marketplaceの管理ページ](https://marketplace.visualstudio.com/manage)に、パブリッシャーのメンバーのアカウントでサインインします。
+3. 左側でパブリッシャー`sugorokuya`を選び、RitePlainの行の「⋮」から「Update」を選びます。
+4. 作った`.vsix`ファイルをアップロードします。
+5. しばらく「Verifying」(検証中)と表示されます。数分後にVersion欄が新しいバージョンになれば公開完了です。
+
+### 方法2: コマンドで公開する(PATが必要)
+
+1. Azure DevOpsでPersonal Access Token(PAT)を取得します。
+2. 次のコマンドでPATを登録し、拡張機能を公開します。
 
 ```bash
 # 初回のみ。PATの入力を求められ、vsceがPATを保存する
@@ -73,6 +84,19 @@ vsce publish
 `vsce publish -p <PAT>`のようにコマンドラインでPATを渡すと、シェルの履歴にPATが残るので避けてください。
 
 PATの取得方法や、PATを使わない公開方法(GitHub ActionsのTrusted Publishingなど)は変わることがあります。公開の前に[VS Codeの公式ドキュメント](https://code.visualstudio.com/api/working-with-extensions/publishing-extension)を確認してください。
+
+### パブリッシャーにメンバーを追加する
+
+管理ページの「Members」タブで「+ Add」からメンバーを追加できます。ただし、メールアドレスを入力すると「Invalid domain.」と表示され、追加できないことがあります。その場合は、メールアドレスの代わりにアカウントのIDを入力します。
+
+1. 追加される人が、自分のアカウントでサインインしたブラウザで、次のアドレスを開きます。
+   ```
+   https://app.vssps.visualstudio.com/_apis/profile/profiles/me?api-version=7.1
+   ```
+2. 表示されたJSONの`"id"`の値(`xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`の形)をコピーします。
+3. パブリッシャーのOwnerが「Members」タブの「+ Add」で、その値を入力し、役割を選んで追加します。
+
+同じメールアドレスで「個人用アカウント」と「職場または学校アカウント」の両方を持っている場合、メンバーとして登録されるのはIDを調べたほうのアカウントだけです。サインイン時にアカウントの種類を訊かれたら、IDを調べたときと同じほうを選んでください。
 
 ## アイコンの更新
 
