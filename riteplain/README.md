@@ -85,8 +85,8 @@ video::VIDEO_ID[Caption]
 - `Cmd+Shift+B` / `Ctrl+Shift+B`: Insert Bold
 - `Cmd+Shift+8` / `Ctrl+Shift+8`: Insert Unordered List
 - `Cmd+Shift+.` / `Ctrl+Shift+.`: Insert Ordered List
-- `Tab`: Increase List Level
-- `Shift+Tab`: Decrease List Level (removes the list marker at the top level)
+- `Tab`: Increase List Level (on other lines, works as the normal Tab)
+- `Shift+Tab`: Decrease List Level (removes the list marker at the top level; on other lines, works as the normal Shift+Tab)
 - `Enter` (on a list line): Continue the list with the same marker on the next line (on an empty list item, removes the marker instead)
 - `Cmd+Shift+L` / `Ctrl+Shift+L`: Insert Link
 - `Cmd+Shift+I` / `Ctrl+Shift+I`: Insert Image

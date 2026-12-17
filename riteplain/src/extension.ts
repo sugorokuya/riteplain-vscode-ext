@@ -443,8 +443,10 @@ export function activate(context: vscode.ExtensionContext) {
         editor.edit(editBuilder => {
           editBuilder.replace(range, newLine)
         })
+      } else {
+        // リスト行でない場合は、VS Code 標準の Tab(インデントまたはタブ文字の挿入)を実行
+        vscode.commands.executeCommand('tab')
       }
-      // リスト行でない場合は何もしない
     }),
   )
 
@@ -528,8 +530,10 @@ export function activate(context: vscode.ExtensionContext) {
             editBuilder.replace(range, newLine)
           })
         }
+      } else {
+        // リスト行でない場合は、VS Code 標準の Shift+Tab(インデントを戻す)を実行
+        vscode.commands.executeCommand('outdent')
       }
-      // リスト行でない場合は何もしない
     }),
   )
 
