@@ -142,12 +142,12 @@
       {
         "command": "riteplain.increaseListLevel",
         "key": "tab",
-        "when": "editorLangId == riteplain && editorTextFocus && !editorReadonly && editorHasSelection == false"
+        "when": "editorLangId == riteplain && editorTextFocus && !editorReadonly && editorHasSelection == false && !inSnippetMode && !suggestWidgetVisible && !inlineSuggestionVisible"
       },
       {
         "command": "riteplain.decreaseListLevel",
         "key": "shift+tab",
-        "when": "editorLangId == riteplain && editorTextFocus && !editorReadonly && editorHasSelection == false"
+        "when": "editorLangId == riteplain && editorTextFocus && !editorReadonly && editorHasSelection == false && !inSnippetMode && !suggestWidgetVisible && !inlineSuggestionVisible"
       },
       {
         "command": "riteplain.insertHorizontalRule",
