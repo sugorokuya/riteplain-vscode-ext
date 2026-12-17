@@ -7,7 +7,7 @@
 必要な依存関係をインストールします。
 
 ```bash
-cd vscode-extension/riteplain
+cd riteplain
 npm install
 ```
 
@@ -41,7 +41,9 @@ npm install -g @vscode/vsce
 vsce package
 ```
 
-このコマンドは、拡張機能のルートディレクトリに`.vsix`ファイルを生成します。
+このコマンドは、拡張機能のルートディレクトリ(`riteplain/`)に`.vsix`ファイルを生成します。ビルド(`npm run package`)は自動で行なわれます。
+
+パッケージに含めるファイルは`.vscodeignore`で絞り込んでいます。含まれるファイルは`vsce ls`で確認できます。
 
 ## インストール
 
@@ -56,13 +58,21 @@ vsce package
 
 拡張機能をVS Code Marketplaceに公開するには：
 
-1. [VS Code Marketplace](https://marketplace.visualstudio.com/vscode)にパブリッシャーとして登録します。
-2. Personal Access Token（PAT）を取得します。
-3. 次のコマンドを使用して拡張機能を公開します。
+1. [VS Code Marketplace](https://marketplace.visualstudio.com/vscode)にパブリッシャーとして登録します(パブリッシャーIDは`sugorokuya`)。
+2. Personal Access Token(PAT)を取得します。
+3. 次のコマンドでPATを登録し、拡張機能を公開します。
 
 ```bash
-vsce publish -p <your_PAT>
+# 初回のみ。PATの入力を求められ、vsceがPATを保存する
+vsce login sugorokuya
+
+# 公開
+vsce publish
 ```
+
+`vsce publish -p <PAT>`のようにコマンドラインでPATを渡すと、シェルの履歴にPATが残るので避けてください。
+
+PATの取得方法や、PATを使わない公開方法(GitHub ActionsのTrusted Publishingなど)は変わることがあります。公開の前に[VS Codeの公式ドキュメント](https://code.visualstudio.com/api/working-with-extensions/publishing-extension)を確認してください。
 
 ## アイコンの更新
 
