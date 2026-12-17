@@ -18,20 +18,6 @@ export function activate(context: vscode.ExtensionContext) {
     )
   }
 
-  // 選択範囲の前後に特定のテキストを挿入する関数
-  function surroundSelection(
-    editor: vscode.TextEditor,
-    prefix: string,
-    suffix: string,
-  ) {
-    const selection = editor.selection
-    const text = editor.document.getText(selection)
-
-    editor.edit(editBuilder => {
-      editBuilder.replace(selection, prefix + text + suffix)
-    })
-  }
-
   // 行の先頭に特定のテキストを挿入する関数（行頭でない場合は改行してから挿入）
   function insertAtLineStart(editor: vscode.TextEditor, text: string) {
     const selection = editor.selection
@@ -599,10 +585,7 @@ export function activate(context: vscode.ExtensionContext) {
           } else {
             // カーソル位置でテキストを分割し、2行目にも同じリストマーカーを付ける
             const fullListMarker = `${indentation}${listMarker}${spacesAfter}`
-            
-            // カーソル前後のテキストを分離
-            const textBeforeWithoutMarker = match[4] // リストマーカー後のテキスト
-            
+
             editor.edit(editBuilder => {
               // カーソル位置に新しい行を挿入し、同じリストマーカーを付け、カーソル以降のテキストを移動
               editBuilder.insert(position, `\n${fullListMarker}`)
