@@ -64,7 +64,7 @@ vsce package
 
 GitHub Actionsのワークフロー(`.github/workflows/publish.yml`)が、MarketplaceのTrusted Publishingで公開します。PATは不要です。
 
-1. `package.json`の`version`とRelease Notesを更新したPRを、mainにマージします。
+1. `package.json`の`version`と`README.md`のRelease Notesを更新したPRを、mainにマージします。
 2. GitHubのリポジトリの「Releases」で「Draft a new release」を開きます。
 3. タグに「`v`+バージョン」(例: `v0.2.2`)を新しく作り、対象はmainにします。タイトルと説明を書いて「Publish release」を押します。
    - 「Set as a pre-release」にチェックを入れたリリースは公開されません。
