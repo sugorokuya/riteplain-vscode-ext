@@ -60,7 +60,29 @@ vsce package
 
 公開の前に`package.json`の`version`を上げ、`README.md`のRelease Notesに変更点を追記しておきます。
 
-### 方法1: 管理ページからVSIXをアップロードする(PAT不要)
+### 方法1: GitHub Releaseを作って公開する(おすすめ)
+
+GitHub Actionsのワークフロー(`.github/workflows/publish.yml`)が、MarketplaceのTrusted Publishingで公開します。PATは不要です。
+
+1. `package.json`の`version`とRelease Notesを更新したPRを、mainにマージします。
+2. GitHubのリポジトリの「Releases」で「Draft a new release」を開きます。
+3. タグに「`v`+バージョン」(例: `v0.2.2`)を新しく作り、対象はmainにします。タイトルと説明を書いて「Publish release」を押します。
+   - 「Set as a pre-release」にチェックを入れたリリースは公開されません。
+4. 「Actions」タブで「Publish to VS Code Marketplace」が「Waiting」になるので、「Review deployments」から承認します(environment「marketplace」の承認者だけが承認できます)。
+5. ワークフローが成功すると、Marketplaceに公開され、作られたVSIXがリリースに添付されます。
+
+ワークフローは、タグと`package.json`のバージョンが一致しないと止まります。
+
+この方法を使うには、Marketplaceの管理ページの「Trusted Publishing」タブに、次のポリシーが登録されている必要があります。
+
+| 項目 | 値 |
+|---|---|
+| Repository owner | `sugorokuya` |
+| Repository | `riteplain-vscode-ext` |
+| Workflow | `publish.yml` |
+| Environment | `marketplace` |
+
+### 方法2: 管理ページからVSIXをアップロードする(PAT不要)
 
 1. 上の「パッケージング」の手順で`.vsix`ファイルを作ります。
 2. [Marketplaceの管理ページ](https://marketplace.visualstudio.com/manage)に、パブリッシャーのメンバーのアカウントでサインインします。
@@ -68,7 +90,7 @@ vsce package
 4. 作った`.vsix`ファイルをアップロードします。
 5. しばらく「Verifying」(検証中)と表示されます。数分後にVersion欄が新しいバージョンになれば公開完了です。
 
-### 方法2: コマンドで公開する(PATが必要)
+### 方法3: コマンドで公開する(PATが必要)
 
 1. Azure DevOpsでPersonal Access Token(PAT)を取得します。
 2. 次のコマンドでPATを登録し、拡張機能を公開します。
