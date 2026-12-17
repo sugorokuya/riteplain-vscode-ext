@@ -68,7 +68,7 @@
         "title": "RitePlain: Insert Link"
       },
       {
-        "command": "rtieplain.insertImage",
+        "command": "riteplain.insertImage",
         "title": "RitePlain: Insert Image"
       },
       {
@@ -168,13 +168,13 @@
       },
       {
         "command": "riteplain.insertImage",
-        "key": "ctrh+shift+i",
+        "key": "ctrl+shift+i",
         "mac": "cmd+shift+i",
         "when": "editorLangId == riteplain"
       },
       {
         "command": "riteplain.insertYoutubeVideo",
-        "key": "ctrh+shift+v",
+        "key": "ctrl+shift+v",
         "mac": "cmd+shift+v",
         "when": "editorLangId == riteplain"
       }
