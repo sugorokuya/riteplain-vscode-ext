@@ -2,7 +2,7 @@
   "name": "riteplain",
   "displayName": "RitePlain",
   "description": "RitePlain markup language support for VS Code",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "icon": "icon.png",
   "publisher": "sugorokuya",
   "repository": {
