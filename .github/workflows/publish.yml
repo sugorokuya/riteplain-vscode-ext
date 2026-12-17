@@ -1,0 +1,69 @@
+# GitHub Release を公開すると、拡張機能を VS Code Marketplace に公開する。
+# 認証は Marketplace の Trusted Publishing(OIDC)で行なうため、PAT は使わない。
+#
+# 前提:
+# - Marketplace の管理ページで、パブリッシャー sugorokuya に Trusted Publishing のポリシーを登録済み
+#   (Repository owner: sugorokuya / Repository: riteplain-vscode-ext /
+#    Workflow: publish.yml / Environment: marketplace)
+# - GitHub の environment「marketplace」に承認者を設定済み(公開の直前に承認が必要)
+# - リリースのタグは「v」+ riteplain/package.json の version(例: v0.2.2)
+name: Publish to VS Code Marketplace
+
+on:
+  release:
+    types: [published]
+
+# 同じリリースの公開が重ならないようにする
+concurrency:
+  group: publish-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # プレリリースとして作ったリリースでは公開しない
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    environment: marketplace
+    permissions:
+      contents: write # 作った VSIX をリリースに添付するため
+      id-token: write # Trusted Publishing(OIDC)のトークンを受け取るため
+    defaults:
+      run:
+        working-directory: riteplain
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: riteplain/package-lock.json
+
+      - name: Check that the tag matches package.json version
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "::error::Release tag ($TAG) does not match package.json version (v$VERSION)."
+            exit 1
+          fi
+          echo "VSIX=riteplain-$VERSION.vsix" >> "$GITHUB_ENV"
+
+      - run: npm ci
+
+      - run: npm run lint
+
+      # vscode:prepublish(npm run package)によるビルドも、ここで行なわれる
+      - name: Package
+        run: npx --yes @vscode/vsce@4.1.1 package --out "$VSIX"
+
+      - name: Publish
+        run: npx --yes @vscode/vsce@4.1.1 publish --oidc --packagePath "$VSIX"
+
+      - name: Attach VSIX to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" "$VSIX" --repo "$GITHUB_REPOSITORY"
