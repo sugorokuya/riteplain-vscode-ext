@@ -106,6 +106,14 @@ This extension contributes the following settings:
 
 ## Release Notes
 
+### 0.2.1
+
+- Fixed: "RitePlain: Insert Image" in the Command Palette did not work
+- Fixed: `Ctrl+Shift+I` / `Ctrl+Shift+V` shortcuts did not work on Windows/Linux
+- Fixed: `Tab` / `Shift+Tab` did nothing on non-list lines
+- Fixed: `Tab` could not move between snippet placeholders or accept suggestions
+- Updated development dependencies to address security advisories
+
 ### 0.2.0
 
 Initial release of RitePlain extension.
